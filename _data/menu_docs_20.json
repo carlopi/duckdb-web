@@ -1393,6 +1393,10 @@
                   "path": "/docs/2.0/core_extensions/aws/interact_with_aws_sdk"
                 },
                 {
+                  "page": "AWS External Resources",
+                  "path": "/docs/2.0/core_extensions/aws/external_resources"
+                },
+                {
                   "page": "Settings",
                   "path": "/docs/2.0/core_extensions/aws/settings"
                 },

@@ -55,18 +55,13 @@ The full list of S3 secret parameters that apply to *both* providers (`ENDPOINT`
 * [AWS secret type]({% link docs/2.0/core_extensions/aws/secret_type.md %}): the secret types the extension serves, how a secret is picked for a path, the lazy default secrets, several accounts at once, and unsigned access to public buckets.
 * [`credential_chain` provider]({% link docs/2.0/core_extensions/aws/credential_chain.md %}): fetching credentials through the AWS SDK — chains, profiles, STS roles, web identity, SSO, containers, region resolution, validation, and auto-refresh.
 * [Interacting with AWS SDK from SQL]({% link docs/2.0/core_extensions/aws/interact_with_aws_sdk.md %}): `aws_sdk_call` runs any AWS service operation from SQL, driven by the embedded service models.
+* [AWS external resources]({% link docs/2.0/core_extensions/aws/external_resources.md %}): managing S3 buckets, S3 Tables, CloudFormation stacks, and AWS system tables from SQL, and attaching AWS resources by ARN.
 * [Settings]({% link docs/2.0/core_extensions/aws/settings.md %}): the settings the extension registers.
 * [Legacy functions]({% link docs/2.0/core_extensions/aws/legacy.md %}): migrating away from the removed `load_aws_credentials` function.
 
 ## Beyond Authentication
 
-The `aws` extension also manages and attaches AWS resources directly:
-
-* `ATTACH 'arn:aws:⟨service⟩:⟨region⟩:⟨account⟩:⟨resource⟩'`{:.language-sql .highlight} attaches an AWS resource by its ARN: an S3 Tables bucket is read through the [`iceberg` extension]({% link docs/2.0/core_extensions/iceberg/overview.md %}), an RDS Postgres instance through the [`postgres` extension]({% link docs/2.0/core_extensions/postgres/overview.md %}), and Amazon Redshift and Athena ARNs through the [AWS service extensions]({% link docs/2.0/extensions/thirdparty_extensions/aws/overview.md %}).
-* Table functions manage S3 buckets (`s3_buckets`, `s3_create_bucket`, …), S3 Tables table buckets (`s3tables_table_buckets`, `s3tables_tables`, …), and the Iceberg-based [AWS system tables](https://github.com/duckdb/duckdb-aws#aws-system-tables) (`aws_system_tables`, `aws_system_table`).
-* The [external resource types]({% link docs/2.0/resources/resource_types.md %}) `aws.s3.bucket`, `aws.s3tables.bucket`, `aws.cloudformation.stack`, and `aws.system-table` tie those services into DuckDB's [external resources]({% link docs/2.0/resources/overview.md %}) lifecycle, so `CREATE EXTERNAL RESOURCE`, `ATTACH TO EXTERNAL RESOURCE`, and `DESTROY EXTERNAL RESOURCE` can provision, attach, and tear them down.
-
-These capabilities are documented in the [duckdb-aws repository](https://github.com/duckdb/duckdb-aws) and on the [external resources pages]({% link docs/2.0/resources/overview.md %}).
+The `aws` extension also manages AWS resources and attaches them as databases: `ATTACH 'arn:aws:⟨service⟩:⟨region⟩:⟨account⟩:⟨resource⟩'`{:.language-sql .highlight} attaches an S3 Tables bucket, an RDS instance, or a Redshift or Athena resource by its ARN, and the `aws.s3.bucket`, `aws.s3tables.bucket`, `aws.cloudformation.stack`, and `aws.system-table` [external resource types]({% link docs/2.0/resources/resource_types.md %}) let `CREATE EXTERNAL RESOURCE`, `ATTACH TO EXTERNAL RESOURCE`, and `DESTROY EXTERNAL RESOURCE` provision, attach, and tear them down. See the [AWS External Resources]({% link docs/2.0/core_extensions/aws/external_resources.md %}) page.
 
 ## Related Extensions
 
